@@ -23,7 +23,7 @@ function App() {
   // 从URL hash读取初始页面状态（支持刷新保持页面）
   const getInitialPage = (): Page => {
     const hash = window.location.hash.slice(1); // 去掉 #
-    return hash === 'trader' || hash === 'details' ? 'trader' : 'competition';
+    return hash === 'trader' || hash === 'details' ? 'trader' : 'trader';
   };
 
   const [currentPage, setCurrentPage] = useState<Page>(getInitialPage());
@@ -136,29 +136,29 @@ function App() {
   return (
     <div className="min-h-screen" style={{ background: '#0B0E11', color: '#EAECEF' }}>
       {/* Header - Binance Style */}
-      <header className="glass sticky top-0 z-50 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 glass backdrop-blur-xl">
         <div className="max-w-[1920px] mx-auto px-3 sm:px-6 py-3 sm:py-4">
           {/* Mobile: Two rows, Desktop: Single row */}
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             {/* Left: Logo and Title */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-lg sm:text-xl" style={{ background: 'linear-gradient(135deg, #F0B90B 0%, #FCD535 100%)' }}>
+            <div className="flex items-center flex-shrink-0 gap-2 sm:gap-3">
+              <div className="flex items-center justify-center text-lg rounded-full w-7 h-7 sm:w-8 sm:h-8 sm:text-xl" style={{ background: 'linear-gradient(135deg, #F0B90B 0%, #FCD535 100%)' }}>
                 ⚡
               </div>
               <div>
-                <h1 className="text-base sm:text-xl font-bold leading-tight" style={{ color: '#EAECEF' }}>
+                <h1 className="text-base font-bold leading-tight sm:text-xl" style={{ color: '#EAECEF' }}>
                   {t('appTitle', language)}
                 </h1>
-                <p className="text-xs mono hidden sm:block" style={{ color: '#848E9C' }}>
+                <p className="hidden text-xs mono sm:block" style={{ color: '#848E9C' }}>
                   {t('subtitle', language)}
                 </p>
               </div>
             </div>
-
+{/* 修改这里*/}
             {/* Right: Controls - Wrap on mobile */}
-            <div className="flex items-center gap-2 flex-wrap md:flex-nowrap">
+            <div className="flex flex-wrap items-center gap-2 md:flex-nowrap">
               {/* GitHub Link - Hidden on mobile, icon only on tablet */}
-              <a
+              {/*<a
                 href="https://github.com/tinkle-community/nofx"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -179,7 +179,7 @@ function App() {
                   <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
                 </svg>
                 <span className="hidden md:inline">GitHub</span>
-              </a>
+              </a>*/}
 
               {/* Language Toggle */}
               <div className="flex gap-0.5 sm:gap-1 rounded p-0.5 sm:p-1" style={{ background: '#1E2329' }}>
@@ -207,7 +207,7 @@ function App() {
 
               {/* Page Toggle */}
               <div className="flex gap-0.5 sm:gap-1 rounded p-0.5 sm:p-1" style={{ background: '#1E2329' }}>
-                <button
+                {/*<button
                   onClick={() => navigateToPage('competition')}
                   className="px-2 sm:px-4 py-1.5 sm:py-2 rounded text-xs sm:text-sm font-semibold transition-all"
                   style={currentPage === 'competition'
@@ -216,7 +216,7 @@ function App() {
                   }
                 >
                   {t('competition', language)}
-                </button>
+                </button>*/}
                 <button
                   onClick={() => navigateToPage('trader')}
                   className="px-2 sm:px-4 py-1.5 sm:py-2 rounded text-xs sm:text-sm font-semibold transition-all"
@@ -258,7 +258,7 @@ function App() {
                     className={`w-2 h-2 rounded-full ${status.is_running ? 'pulse-glow' : ''}`}
                     style={{ background: status.is_running ? '#0ECB81' : '#F6465D' }}
                   />
-                  <span className="font-semibold mono text-xs">
+                  <span className="text-xs font-semibold mono">
                     {t(status.is_running ? 'running' : 'stopped', language)}
                   </span>
                 </div>
@@ -285,18 +285,18 @@ function App() {
           />
         )}
       </main>
-
-      {/* Footer */}
+      {/* 修改这里*/}
+      {/* Footer */} 
       <footer className="mt-16" style={{ borderTop: '1px solid #2B3139', background: '#181A20' }}>
         <div className="max-w-[1920px] mx-auto px-6 py-6 text-center text-sm" style={{ color: '#5E6673' }}>
           <p>{t('footerTitle', language)}</p>
           <p className="mt-1">{t('footerWarning', language)}</p>
-          <div className="mt-4 flex items-center justify-center gap-2">
-            <a
+          <div className="flex items-center justify-center gap-2 mt-4">
+            {/*<a
               href="https://github.com/tinkle-community/nofx"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-semibold transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold transition-all rounded hover:scale-105"
               style={{ background: '#1E2329', color: '#848E9C', border: '1px solid #2B3139' }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = '#2B3139';
@@ -313,7 +313,7 @@ function App() {
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
               </svg>
               <span>Star on GitHub</span>
-            </a>
+            </a>*/}
           </div>
         </div>
       </footer>
@@ -344,25 +344,25 @@ function TraderDetailsPage({
     return (
       <div className="space-y-6">
         {/* Loading Skeleton - Binance Style */}
-        <div className="binance-card p-6 animate-pulse">
-          <div className="skeleton h-8 w-48 mb-3"></div>
+        <div className="p-6 binance-card animate-pulse">
+          <div className="w-48 h-8 mb-3 skeleton"></div>
           <div className="flex gap-4">
-            <div className="skeleton h-4 w-32"></div>
-            <div className="skeleton h-4 w-24"></div>
-            <div className="skeleton h-4 w-28"></div>
+            <div className="w-32 h-4 skeleton"></div>
+            <div className="w-24 h-4 skeleton"></div>
+            <div className="h-4 skeleton w-28"></div>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="binance-card p-5 animate-pulse">
-              <div className="skeleton h-4 w-24 mb-3"></div>
-              <div className="skeleton h-8 w-32"></div>
+            <div key={i} className="p-5 binance-card animate-pulse">
+              <div className="w-24 h-4 mb-3 skeleton"></div>
+              <div className="w-32 h-8 skeleton"></div>
             </div>
           ))}
         </div>
-        <div className="binance-card p-6 animate-pulse">
-          <div className="skeleton h-6 w-40 mb-4"></div>
-          <div className="skeleton h-64 w-full"></div>
+        <div className="p-6 binance-card animate-pulse">
+          <div className="w-40 h-6 mb-4 skeleton"></div>
+          <div className="w-full h-64 skeleton"></div>
         </div>
       </div>
     );
@@ -371,9 +371,9 @@ function TraderDetailsPage({
   return (
     <div>
       {/* Trader Header */}
-      <div className="mb-6 rounded p-6 animate-scale-in" style={{ background: 'linear-gradient(135deg, rgba(240, 185, 11, 0.15) 0%, rgba(252, 213, 53, 0.05) 100%)', border: '1px solid rgba(240, 185, 11, 0.2)', boxShadow: '0 0 30px rgba(240, 185, 11, 0.15)' }}>
-        <h2 className="text-2xl font-bold mb-3 flex items-center gap-2" style={{ color: '#EAECEF' }}>
-          <span className="w-10 h-10 rounded-full flex items-center justify-center text-xl" style={{ background: 'linear-gradient(135deg, #F0B90B 0%, #FCD535 100%)' }}>
+      <div className="p-6 mb-6 rounded animate-scale-in" style={{ background: 'linear-gradient(135deg, rgba(240, 185, 11, 0.15) 0%, rgba(252, 213, 53, 0.05) 100%)', border: '1px solid rgba(240, 185, 11, 0.2)', boxShadow: '0 0 30px rgba(240, 185, 11, 0.15)' }}>
+        <h2 className="flex items-center gap-2 mb-3 text-2xl font-bold" style={{ color: '#EAECEF' }}>
+          <span className="flex items-center justify-center w-10 h-10 text-xl rounded-full" style={{ background: 'linear-gradient(135deg, #F0B90B 0%, #FCD535 100%)' }}>
             🤖
           </span>
           {selectedTrader.trader_name}
@@ -393,7 +393,7 @@ function TraderDetailsPage({
 
       {/* Debug Info */}
       {account && (
-        <div className="mb-4 p-3 rounded text-xs font-mono" style={{ background: '#1E2329', border: '1px solid #2B3139' }}>
+        <div className="p-3 mb-4 font-mono text-xs rounded" style={{ background: '#1E2329', border: '1px solid #2B3139' }}>
           <div style={{ color: '#848E9C' }}>
             🔄 Last Update: {lastUpdate} | Total Equity: {account.total_equity?.toFixed(2) || '0.00'} |
             Available: {account.available_balance?.toFixed(2) || '0.00'} | P&L: {account.total_pnl?.toFixed(2) || '0.00'}{' '}
@@ -403,7 +403,7 @@ function TraderDetailsPage({
       )}
 
       {/* Account Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 gap-4 mb-8 md:grid-cols-4">
         <StatCard
           title={t('totalEquity', language)}
           value={`${account?.total_equity?.toFixed(2) || '0.00'} USDT`}
@@ -429,7 +429,7 @@ function TraderDetailsPage({
       </div>
 
       {/* 主要内容区：左右分屏 */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div className="grid grid-cols-1 gap-6 mb-6 lg:grid-cols-2">
         {/* 左侧：图表 + 持仓 */}
         <div className="space-y-6">
           {/* Equity Chart */}
@@ -438,13 +438,13 @@ function TraderDetailsPage({
           </div>
 
           {/* Current Positions */}
-          <div className="binance-card p-6 animate-slide-in" style={{ animationDelay: '0.15s' }}>
+          <div className="p-6 binance-card animate-slide-in" style={{ animationDelay: '0.15s' }}>
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: '#EAECEF' }}>
+          <h2 className="flex items-center gap-2 text-xl font-bold" style={{ color: '#EAECEF' }}>
             📈 {t('currentPositions', language)}
           </h2>
           {positions && positions.length > 0 && (
-            <div className="text-xs px-3 py-1 rounded" style={{ background: 'rgba(240, 185, 11, 0.1)', color: '#F0B90B', border: '1px solid rgba(240, 185, 11, 0.2)' }}>
+            <div className="px-3 py-1 text-xs rounded" style={{ background: 'rgba(240, 185, 11, 0.1)', color: '#F0B90B', border: '1px solid rgba(240, 185, 11, 0.2)' }}>
               {positions.length} {t('active', language)}
             </div>
           )}
@@ -471,7 +471,7 @@ function TraderDetailsPage({
                     <td className="py-3 font-mono font-semibold">{pos.symbol}</td>
                     <td className="py-3">
                       <span
-                        className="px-2 py-1 rounded text-xs font-bold"
+                        className="px-2 py-1 text-xs font-bold rounded"
                         style={pos.side === 'long'
                           ? { background: 'rgba(14, 203, 129, 0.1)', color: '#0ECB81' }
                           : { background: 'rgba(246, 70, 93, 0.1)', color: '#F6465D' }
@@ -504,9 +504,9 @@ function TraderDetailsPage({
             </table>
           </div>
         ) : (
-          <div className="text-center py-16" style={{ color: '#848E9C' }}>
-            <div className="text-6xl mb-4 opacity-50">📊</div>
-            <div className="text-lg font-semibold mb-2">{t('noPositions', language)}</div>
+          <div className="py-16 text-center" style={{ color: '#848E9C' }}>
+            <div className="mb-4 text-6xl opacity-50">📊</div>
+            <div className="mb-2 text-lg font-semibold">{t('noPositions', language)}</div>
             <div className="text-sm">{t('noActivePositions', language)}</div>
           </div>
         )}
@@ -517,8 +517,8 @@ function TraderDetailsPage({
         {/* 右侧：Recent Decisions - 卡片容器 */}
         <div className="binance-card p-6 animate-slide-in h-fit lg:sticky lg:top-24 lg:max-h-[calc(100vh-120px)]" style={{ animationDelay: '0.2s' }}>
           {/* 标题 */}
-          <div className="flex items-center gap-3 mb-5 pb-4 border-b" style={{ borderColor: '#2B3139' }}>
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl" style={{
+          <div className="flex items-center gap-3 pb-4 mb-5 border-b" style={{ borderColor: '#2B3139' }}>
+            <div className="flex items-center justify-center w-10 h-10 text-xl rounded-xl" style={{
               background: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)',
               boxShadow: '0 4px 14px rgba(99, 102, 241, 0.4)'
             }}>
@@ -535,15 +535,15 @@ function TraderDetailsPage({
           </div>
 
           {/* 决策列表 - 可滚动 */}
-          <div className="space-y-4 overflow-y-auto pr-2" style={{ maxHeight: 'calc(100vh - 280px)' }}>
+          <div className="pr-2 space-y-4 overflow-y-auto" style={{ maxHeight: 'calc(100vh - 280px)' }}>
             {decisions && decisions.length > 0 ? (
               decisions.map((decision, i) => (
                 <DecisionCard key={i} decision={decision} language={language} />
               ))
             ) : (
               <div className="py-16 text-center">
-                <div className="text-6xl mb-4 opacity-30">🧠</div>
-                <div className="text-lg font-semibold mb-2" style={{ color: '#EAECEF' }}>{t('noDecisionsYet', language)}</div>
+                <div className="mb-4 text-6xl opacity-30">🧠</div>
+                <div className="mb-2 text-lg font-semibold" style={{ color: '#EAECEF' }}>{t('noDecisionsYet', language)}</div>
                 <div className="text-sm" style={{ color: '#848E9C' }}>{t('aiDecisionsWillAppear', language)}</div>
               </div>
             )}
@@ -576,12 +576,12 @@ function StatCard({
 }) {
   return (
     <div className="stat-card animate-fade-in">
-      <div className="text-xs mb-2 mono uppercase tracking-wider" style={{ color: '#848E9C' }}>{title}</div>
-      <div className="text-2xl font-bold mb-1 mono" style={{ color: '#EAECEF' }}>{value}</div>
+      <div className="mb-2 text-xs tracking-wider uppercase mono" style={{ color: '#848E9C' }}>{title}</div>
+      <div className="mb-1 text-2xl font-bold mono" style={{ color: '#EAECEF' }}>{value}</div>
       {change !== undefined && (
         <div className="flex items-center gap-1">
           <div
-            className="text-sm mono font-bold"
+            className="text-sm font-bold mono"
             style={{ color: positive ? '#0ECB81' : '#F6465D' }}
           >
             {positive ? '▲' : '▼'} {positive ? '+' : ''}
@@ -589,7 +589,7 @@ function StatCard({
           </div>
         </div>
       )}
-      {subtitle && <div className="text-xs mt-2 mono" style={{ color: '#848E9C' }}>{subtitle}</div>}
+      {subtitle && <div className="mt-2 text-xs mono" style={{ color: '#848E9C' }}>{subtitle}</div>}
     </div>
   );
 }
@@ -610,7 +610,7 @@ function DecisionCard({ decision, language }: { decision: DecisionRecord; langua
           </div>
         </div>
         <div
-          className="px-3 py-1 rounded text-xs font-bold"
+          className="px-3 py-1 text-xs font-bold rounded"
           style={decision.success
             ? { background: 'rgba(14, 203, 129, 0.1)', color: '#0ECB81' }
             : { background: 'rgba(246, 70, 93, 0.1)', color: '#F6465D' }
@@ -632,7 +632,7 @@ function DecisionCard({ decision, language }: { decision: DecisionRecord; langua
             <span className="text-xs">{showInputPrompt ? t('collapse', language) : t('expand', language)}</span>
           </button>
           {showInputPrompt && (
-            <div className="mt-2 rounded p-4 text-sm font-mono whitespace-pre-wrap max-h-96 overflow-y-auto" style={{ background: '#0B0E11', border: '1px solid #2B3139', color: '#EAECEF' }}>
+            <div className="p-4 mt-2 overflow-y-auto font-mono text-sm whitespace-pre-wrap rounded max-h-96" style={{ background: '#0B0E11', border: '1px solid #2B3139', color: '#EAECEF' }}>
               {decision.input_prompt}
             </div>
           )}
@@ -651,7 +651,7 @@ function DecisionCard({ decision, language }: { decision: DecisionRecord; langua
             <span className="text-xs">{showCoT ? t('collapse', language) : t('expand', language)}</span>
           </button>
           {showCoT && (
-            <div className="mt-2 rounded p-4 text-sm font-mono whitespace-pre-wrap max-h-96 overflow-y-auto" style={{ background: '#0B0E11', border: '1px solid #2B3139', color: '#EAECEF' }}>
+            <div className="p-4 mt-2 overflow-y-auto font-mono text-sm whitespace-pre-wrap rounded max-h-96" style={{ background: '#0B0E11', border: '1px solid #2B3139', color: '#EAECEF' }}>
               {decision.cot_trace}
             </div>
           )}
@@ -660,9 +660,9 @@ function DecisionCard({ decision, language }: { decision: DecisionRecord; langua
 
       {/* Decisions Actions */}
       {decision.decisions && decision.decisions.length > 0 && (
-        <div className="space-y-2 mb-3">
+        <div className="mb-3 space-y-2">
           {decision.decisions.map((action, j) => (
-            <div key={j} className="flex items-center gap-2 text-sm rounded px-3 py-2" style={{ background: '#0B0E11' }}>
+            <div key={j} className="flex items-center gap-2 px-3 py-2 text-sm rounded" style={{ background: '#0B0E11' }}>
               <span className="font-mono font-bold" style={{ color: '#EAECEF' }}>{action.symbol}</span>
               <span
                 className="px-2 py-0.5 rounded text-xs font-bold"
@@ -680,7 +680,7 @@ function DecisionCard({ decision, language }: { decision: DecisionRecord; langua
               <span style={{ color: action.success ? '#0ECB81' : '#F6465D' }}>
                 {action.success ? '✓' : '✗'}
               </span>
-              {action.error && <span className="text-xs ml-2" style={{ color: '#F6465D' }}>{action.error}</span>}
+              {action.error && <span className="ml-2 text-xs" style={{ color: '#F6465D' }}>{action.error}</span>}
             </div>
           ))}
         </div>
@@ -688,7 +688,7 @@ function DecisionCard({ decision, language }: { decision: DecisionRecord; langua
 
       {/* Account State Summary */}
       {decision.account_state && (
-        <div className="flex gap-4 text-xs mb-3 rounded px-3 py-2" style={{ background: '#0B0E11', color: '#848E9C' }}>
+        <div className="flex gap-4 px-3 py-2 mb-3 text-xs rounded" style={{ background: '#0B0E11', color: '#848E9C' }}>
           <span>净值: {decision.account_state.total_balance.toFixed(2)} USDT</span>
           <span>可用: {decision.account_state.available_balance.toFixed(2)} USDT</span>
           <span>保证金率: {decision.account_state.margin_used_pct.toFixed(1)}%</span>
@@ -702,7 +702,7 @@ function DecisionCard({ decision, language }: { decision: DecisionRecord; langua
           {decision.execution_log.map((log, k) => (
             <div
               key={k}
-              className="text-xs font-mono"
+              className="font-mono text-xs"
               style={{ color: log.includes('✓') || log.includes('成功') ? '#0ECB81' : '#F6465D' }}
             >
               {log}
@@ -713,7 +713,7 @@ function DecisionCard({ decision, language }: { decision: DecisionRecord; langua
 
       {/* Error Message */}
       {decision.error_message && (
-        <div className="text-sm rounded px-3 py-2 mt-3" style={{ color: '#F6465D', background: 'rgba(246, 70, 93, 0.1)' }}>
+        <div className="px-3 py-2 mt-3 text-sm rounded" style={{ color: '#F6465D', background: 'rgba(246, 70, 93, 0.1)' }}>
           ❌ {decision.error_message}
         </div>
       )}

@@ -30,7 +30,15 @@ type FuturesTrader struct {
 }
 
 // NewFuturesTrader 创建合约交易器
-func NewFuturesTrader(apiKey, secretKey string) *FuturesTrader {
+func NewFuturesTrader(apiKey, secretKey string, isTestnet bool) *FuturesTrader {
+	log.Printf("🔧 创建Binance客户端")
+	// 正确的测试网设置方法
+	if isTestnet {
+		futures.UseTestnet = true
+		log.Printf("🔧 设置测试网开启")
+	} else {
+		log.Printf("🔧 使用主网开启")
+	}
 	client := futures.NewClient(apiKey, secretKey)
 	return &FuturesTrader{
 		client:        client,
